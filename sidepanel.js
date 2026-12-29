@@ -15,6 +15,7 @@ function renderNotes(notes) {
     noteList.textContent = "";
             notes.forEach((note, index) => { 
         const li = document.createElement("li");
+        // TODO (Дарина): розбити цей рядок на окремий текст нотатки та клікабельне/скорочене посилання <a>
         li.textContent = note.text + " - " + note.url;
         // Створюємо окрему кнопку видалення для цієї нотатки
         const deleteBtn = document.createElement("button");

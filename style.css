@@ -1,3 +1,16 @@
+/* Палітра */
+:root {
+    --bg: #1E1F22;
+    --surface: #2B2D31;
+    --border: #383A40;
+    --accent: #4F9CF9;
+    --danger: #DA373C;
+    --text: #F2F3F5;
+    --text-muted: #949BA4;
+    --alowed: #279a2e;
+}
+
+
 /* Спочатку ховаємо кнопку всередині списку нотаток */
 #notes-list li button {
     opacity: 0;
@@ -8,4 +21,145 @@
 /* Коли наводиш мишку на рядок li — кнопка плавно з'являється */
 #notes-list li:hover button {
     opacity: 1;
+}
+
+/* Розмір для всіх елементів щоб не роздувало все вікно */
+* { box-sizing: border-box; }
+
+/* Налаштування вікна */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 5px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Налаштування Скролл-бару */
+::-webkit-scrollbar{
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+
+/* Блок поточного URL */
+#note-url {
+    background: var(--surface);
+    border-bottom: 1px dashed var(--border);
+    padding: 8px 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Поле вводу нотатки */
+#text-note {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* Додаткові налаштування поля вводу */ 
+#text-note:focus{
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Кнопка збереження */
+#save-btn {
+    width: 100%;
+    min-height: 90%;
+    padding: 10px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* Кнопка очистки */
+#clear-btn {
+    width: 100%;
+    min-height: 90%;
+    padding: 10px;
+    border: 1px solid var(--danger);
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* Текст про збереженні нотатки */
+#save-note {
+    color: var(--text-muted);
+    border-bottom: 1px dashed var(--border); 
+}
+
+/* список нотаток */
+#notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Окрема картка нотатки */
+#notes-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Кнопка видалення */
+#notes-list li button {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+/* Плавно показуємо кнопку при наведенні на картку */
+#notes-list li:hover button,
+#notes-list li:focus-within button {
+    opacity: 1;
+}
+
+/* Підсвітка при наводженні на кнопку видалення*/
+#notes-list li button:hover {
+    background: rgba(218, 55, 60, 0.15);
 }
