@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Chrome Context Notes",
+    "version": "1.0",
+    "description": "Просте розширення для створення нотаток із прив'язкою до сайту.",
+    "permissions": [
+        "tabs",
+        "storage",
+        "sidePanel"
+    ],
+    "side_panel": {
+    "default_path": "sidepanel.html"
+    },
+    "action": {
+    "default_title": "Відкрити Context Notes"
+    }
+}
