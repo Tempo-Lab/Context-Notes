@@ -1,23 +1,25 @@
 // зміна для збереження посилання 
 let currentUrl = "";
-
+// Знаходимо елементи інтерфейсу зі сторінки (sidepanel.html)
 const noteUrl = document.querySelector("#note-url");
 const saveBtn = document.querySelector("#save-btn");
 const noteInput = document.querySelector("#text-note");
 const saveNote = document.querySelector("#save-note");
 const noteList = document.querySelector("#notes-list");
 const clearBtn = document.querySelector("#clear-btn");
-// знаходить вкладку за фільтром, потім бере активну вкладку в вікні, яке зараз відкрито. (tabs) бере саму персу силку з масива та виводить посилання  
+// Знаходить активну вкладку в поточному вікні, бере першу вкладку з масиву (tabs[0]) і виводить її URL  
 chrome.tabs.query( { active: true, currentWindow: true } , (tabs) => {currentUrl = tabs[0].url; noteUrl.textContent = currentUrl; });
 // показування list користувачеві
 function renderNotes(notes) {
+    // Очищаємо список перед перемальовуванням, щоб нотатки не дублювалися
     noteList.textContent = "";
             notes.forEach((note, index) => { 
         const li = document.createElement("li");
-        li.textContent = note.text + " - " + note.url + " ";
-
+        li.textContent = note.text + " - " + note.url;
+        // Створюємо окрему кнопку видалення для цієї нотатки
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "❌";
+        // Видаляємо 1 нотатку за її номером (index), оновлюємо пам'ять і список
             deleteBtn.addEventListener ("click", () => {
         notes.splice(index, 1);
         chrome.storage.local.set({ notes: notes }, () => {
@@ -29,12 +31,12 @@ function renderNotes(notes) {
         noteList.appendChild(li);
     });
 }
-
+// При відкритті панелі дістаємо збережені нотатки з пам'яті браузера та показуємо їх
 chrome.storage.local.get(["notes"]) , (result) => {
     const notes = result.notes || [];
     renderNotes(notes);
 }
-// кнопка зберегти
+// Обробка натискання на кнопку «Зберегти»: створюємо нову нотатку і додаємо в масив
 saveBtn.addEventListener ("click", () => {
     const newNote = { 
     text: noteInput.value, 
