@@ -1,0 +1,11 @@
+/* Спочатку ховаємо кнопку всередині списку нотаток */
+#notes-list li button {
+    opacity: 0;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* Коли наводиш мишку на рядок li — кнопка плавно з'являється */
+#notes-list li:hover button {
+    opacity: 1;
+}
