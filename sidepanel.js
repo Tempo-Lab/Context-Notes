@@ -13,8 +13,10 @@ chrome.tabs.query( { active: true, currentWindow: true } , (tabs) => {currentUrl
 function renderNotes(notes) {
     // Очищаємо список перед перемальовуванням, щоб нотатки не дублювалися
     noteList.textContent = "";
+    
             notes.forEach((note, index) => { 
         const li = document.createElement("li");
+        // TODO (Дарина): розбити цей рядок на окремий текст нотатки та клікабельне/скорочене посилання <a>
         li.textContent = note.text + " - " + note.url;
         // Створюємо окрему кнопку видалення для цієї нотатки
         const deleteBtn = document.createElement("button");
@@ -27,15 +29,17 @@ function renderNotes(notes) {
         renderNotes(notes);
         });
     });
+
         li.appendChild(deleteBtn);
         noteList.appendChild(li);
     });
 }
 // При відкритті панелі дістаємо збережені нотатки з пам'яті браузера та показуємо їх
-chrome.storage.local.get(["notes"]) , (result) => {
+chrome.storage.local.get(["notes"], (result) => {
     const notes = result.notes || [];
+    saveNote.textContent = "Збережено нотаток: " + notes.length;
     renderNotes(notes);
-}
+});
 // Обробка натискання на кнопку «Зберегти»: створюємо нову нотатку і додаємо в масив
 saveBtn.addEventListener ("click", () => {
     const newNote = { 
@@ -57,14 +61,5 @@ clearBtn.addEventListener ("click", () => {
     chrome.storage.local.clear(() => {
     noteList.textContent = "";
     saveNote.textContent = "Збережено нотаток: 0";
-    })
+    });
 });
-
-deleteBtn.addEventListener ("click", () => {
-    notes.splice(index, 1);
-    chrome.storage.local.set({ notes: notes }, () => {
-    saveNote.textContent = "Збережено нотаток: " + notes.length;
-    })
-});
-
-
